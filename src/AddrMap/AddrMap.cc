@@ -105,12 +105,12 @@ MappedAddr linear_to_mapped(uint64_t addr)
     // mapped.rank = (addr >> 33) & 0x1;
     // return mapped;
 
-    // | rank | row | bank | col7 | bg | col3 |
+    // | row | rank | bank | col7 | bg | col3 |
     mapped.col = (((addr >> 8) & 0x7f) << 3) | ((addr >> 3) & 0x7);
     mapped.bg = (addr >> 6) & 0x3;
     mapped.bank = (addr >> 15) & 0x3;
-    mapped.row = (addr >> 17) & 0xffff;
-    mapped.rank = (addr >> 33) & 0x1;
+    mapped.row = (addr >> 18) & 0xffff;
+    mapped.rank = (addr >> 17) & 0x1;
     return mapped;
 }
 
