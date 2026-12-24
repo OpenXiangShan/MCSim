@@ -170,8 +170,11 @@ void AddrMap::step()
     bool rd_success = false;
     bool wr_success = false;
     if (t != NO_RW) {
-        MappedTransaction r = rTrans.front();
-        MappedTransaction w = wTrans.front();
+        MappedTransaction r, w;
+        if (has_rd)
+            r = rTrans.front();
+        if (has_wr)
+            w = wTrans.front();
         rw_trans_type rtype, wtype;
         switch (t)
         {

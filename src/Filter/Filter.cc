@@ -138,8 +138,11 @@ void Filter::step()
     }
 
     if (t != NO_RW) {
-        FilterTransaction rft = do_filter(rTransQ.front());
-        FilterTransaction wft = do_filter(wTransQ.front());
+        FilterTransaction rft, wft;
+        if (has_rd)
+            rft = do_filter(rTransQ.front());
+        if (has_wr)
+            wft = do_filter(wTransQ.front());
         // rw_trans_type type = am->addTrans(rft, wft, t);
         rw_trans_type type = am->addTransComb(rft, wft, t);
         bool has_rd = type == RD_ONLY || type == RD_WR;

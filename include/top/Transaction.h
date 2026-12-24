@@ -37,14 +37,14 @@ struct AxiTransaction {
     uint64_t addr;
     uint64_t cycle;
     TOKEN_TYPE token;   // offset in rdback_buffer
-    AxiTransaction() {}
+    AxiTransaction() : id(0), is_read(false), addr(0), cycle(0), token(0) {}
     AxiTransaction(const SysTransaction& st) : id(st.id), is_read(st.is_read), cycle(st.cycle), addr(st.addr) {}
 };
 
 struct FilterTransaction : AxiTransaction {
     bool is_to_cache;   // True: to cache, False: to scheduler
     bool is_prefetch;
-    FilterTransaction() {}
+    FilterTransaction() : AxiTransaction(), is_to_cache(false), is_prefetch(false) {}
     FilterTransaction(const AxiTransaction& at) : AxiTransaction(at) {}
     FilterTransaction(const AxiTransaction& at, const bool is_to_cache) : AxiTransaction(at), is_to_cache(is_to_cache) {}
 };
@@ -61,7 +61,7 @@ struct MappedAddr {
 
 struct MappedTransaction : FilterTransaction {
     MappedAddr mapped_addr;
-    MappedTransaction() {}
+    MappedTransaction() : FilterTransaction(), mapped_addr{} {}
     MappedTransaction(const FilterTransaction& ft) : FilterTransaction(ft) {}
     MappedTransaction(const FilterTransaction& ft, const MappedAddr& Maddr) : FilterTransaction(ft), mapped_addr(Maddr) {}
 };
